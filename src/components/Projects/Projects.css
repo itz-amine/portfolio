@@ -1,0 +1,94 @@
+.projects-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 2rem;
+  background: linear-gradient(180deg, #ffffff 0%, #d9d5e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.projects-empty {
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.project-card {
+  display: block;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-card);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  border-color: var(--card-accent, var(--color-border-hover));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35),
+    0 0 30px color-mix(in srgb, var(--card-accent, var(--color-accent)) 35%, transparent);
+}
+
+.project-image-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.project-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-premium);
+}
+
+.project-card:hover .project-image-wrap img {
+  transform: scale(1.04);
+}
+
+.project-meta {
+  padding: 1.25rem;
+}
+
+.project-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+  color: var(--card-accent, var(--color-text));
+  transition: color 0.3s ease;
+}
+
+.project-meta p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .project-meta p {
+  color: var(--color-text);
+}
+
+.projects-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--color-accent);
+  transition: gap 0.25s ease;
+}
+
+.projects-view-all:hover {
+  gap: 0.6rem;
+}
+
+@media (max-width: 860px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
